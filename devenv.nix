@@ -5,11 +5,16 @@
 }: let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
 in {
-  # Declares the clang and Apple SDK the engine is compiled with, which CMake would otherwise just pick up off PATH by accident. Brings cmake along with it.
-  languages.cplusplus = {
-    enable = isDarwin;
-    # the only C++ here is upstream's clone under third_party, which we never edit
-    lsp.enable = false;
+  languages = {
+    nix.enable = true;
+    shell.enable = true;
+
+    # Declares the clang and Apple SDK the engine is compiled with, which CMake would otherwise just pick up off PATH by accident. Brings cmake along with it.
+    cplusplus = {
+      enable = isDarwin;
+      # the only C++ here is upstream's clone under third_party, which we never edit
+      lsp.enable = false;
+    };
   };
 
   # The upstream-release check runs this same shell on a Linux runner, where none of the build tooling applies and several of these have no Linux build at all.
@@ -23,14 +28,11 @@ in {
       pkg-config
       macdylibbundler
 
-      sdl2-compat
       sdl3
+      sdl3-mixer
       libpng
       libjpeg_turbo
-      libogg
-      libvorbis
       libopenmpt
-      mpg123
       zlib
 
       xcodegen
@@ -55,6 +57,17 @@ in {
     swift-format lint --strict --recursive launcher
     swiftlint lint --quiet --strict
   '';
+
+  files = let
+    mcpServers.devenv = {
+      command = "devenv";
+      args = ["mcp"];
+    };
+  in {
+    ".mcp.json".json = {inherit mcpServers;};
+    ".agents/plugins/devenv/plugin.json".json.name = "devenv";
+    ".agents/plugins/devenv/mcp_config.json".json = {inherit mcpServers;};
+  };
 
   enterTest = ''"$DEVENV_ROOT/scripts/verify-app.sh"'';
 }

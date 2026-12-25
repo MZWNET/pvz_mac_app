@@ -32,10 +32,10 @@ need_cmd() {
   command -v "$1" >/dev/null 2>&1 || die "$1 not found. ${2:-}"
 }
 
-# Everything declared in devenv.nix lands in this profile; CMake finds SDL2, libpng, libogg and the rest through it.
+# Everything declared in devenv.nix lands in this profile; CMake finds SDL3, SDL3_mixer, libpng and the rest through it
 require_devenv_profile() {
   [[ -n "${DEVENV_PROFILE:-}" ]] ||
-    die "DEVENV_PROFILE is unset. Run inside the devenv shell:\n  devenv shell -- ${0##*/}\nor run direnv allow first."
+    die "DEVENV_PROFILE is unset. Run inside the devenv shell:\n  devenv shell -- ${0##*/}\nor run devenv allow first."
 }
 
 is_macho() {

@@ -1,7 +1,9 @@
-# devenv / direnv
-.devenv/
-.devenv.flake.nix
-.direnv/
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+.mcp.json
+.agents/plugins/devenv
 
 # build output
 /out/

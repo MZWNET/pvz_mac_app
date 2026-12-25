@@ -28,8 +28,6 @@ check "launcher present" test -x "$MACOS_DIR/$APP_NAME"
 check "engine present" test -x "$MACOS_DIR/pvz-portable"
 check "build-info.json present" test -f "$APP/Contents/Resources/build-info.json"
 check "icon compiled" test -f "$APP/Contents/Resources/AppIcon.icns"
-# otool cannot see this one: sdl2-compat reaches SDL3 through dlopen
-check "libs/libSDL3.dylib present" test -f "$MACOS_DIR/libs/libSDL3.dylib"
 check "en.lproj present" test -f "$APP/Contents/Resources/en.lproj/Localizable.strings"
 check "zh-Hans.lproj present" test -f "$APP/Contents/Resources/zh-Hans.lproj/Localizable.strings"
 

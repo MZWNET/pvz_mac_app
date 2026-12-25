@@ -33,8 +33,4 @@ done
 ditto "$ENGINE_OUT/libs" "$MACOS_DIR/libs"
 ditto "$ENGINE_OUT/build-info.json" "$RES_DIR/build-info.json"
 
-# sdl2-compat dlopens SDL3, so otool cannot catch this one; without the file the game dies on launch
-[[ -f "$MACOS_DIR/libs/libSDL3.dylib" ]] ||
-  die "libs/libSDL3.dylib did not make it into the bundle — sdl2-compat could not load SDL3"
-
 info "engine embedded into ${APP##*/}"

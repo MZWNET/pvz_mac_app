@@ -155,13 +155,6 @@ dylibbundler "${dylibbundler_args[@]}" </dev/null
 # copies out of the nix store are read-only, and they still need signing below
 chmod -R u+w "$ENGINE_OUT/libs"
 
-# sdl2-compat reaches SDL3 through dlopen, which otool cannot see and dylibbundler therefore misses.
-SDL3_SRC="$DEVENV_PROFILE/lib/libSDL3.dylib"
-[[ -f "$SDL3_SRC" ]] || die "$SDL3_SRC missing — is sdl3 still in devenv.nix?"
-install -m 755 "$SDL3_SRC" "$ENGINE_OUT/libs/libSDL3.dylib"
-# It is dlopened by path, so its id does not affect loading, but rewriting it lets the leak check below treat every Mach-O alike.
-install_name_tool -id '@executable_path/libs/libSDL3.dylib' "$ENGINE_OUT/libs/libSDL3.dylib"
-
 # Not optional: rewriting an install_name invalidates the signature, and arm64 dyld refuses to load such a binary. -s - is ad-hoc and needs no certificate.
 info "re-signing ad-hoc"
 while IFS= read -r -d '' f; do
@@ -170,7 +163,6 @@ done < <(machos "$ENGINE_OUT")
 
 info "verifying output"
 no_leaked_paths "$ENGINE_OUT" || die "dylibs were not fully collected; this build would not run elsewhere"
-[[ -f "$ENGINE_OUT/libs/libSDL3.dylib" ]] || die "libs/libSDL3.dylib is gone — sdl2-compat would fail to load"
 otool -l "$ENGINE_OUT/pvz-portable" | grep -q '@executable_path/libs/' ||
   die "pvz-portable has no @executable_path/libs/ rpath"
 

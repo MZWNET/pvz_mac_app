@@ -17,7 +17,7 @@ xattr -dr com.apple.quarantine "/Applications/PvZ Portable.app"
 Every tool is in `devenv.nix`; the engine is compiled with the clang and Apple SDK that come with it. Xcode is needed on top of that for the launcher, which xcodebuild builds with Xcode's own Swift toolchain.
 
 ```sh
-direnv allow                # or prefix each command with `devenv shell --`
+devenv allow                # or prefix each command with `devenv shell --`
 
 build-engine                # cmake + ninja, collect dylibs  → out/engine/
 build-app                   # xcodegen + xcodebuild          → out/PvZ Portable.app
